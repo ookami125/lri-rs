@@ -82,9 +82,9 @@ pub fn make_png(img: &RawImage, path: Utf8PathBuf, awb_gain: AwbGain) {
 				/*let r = chnk[0] * (1.0 / c.rg);
 				let g = chnk[1];
 				let b = chnk[2] * (1.0 / c.bg);*/
-				let r = chnk[0] * wb_r;
-				let g = chnk[1] * wb_g;
-				let b = chnk[2] * wb_b;
+				let r = (chnk[0] * wb_r).min(1.0);
+				let g = (chnk[1] * wb_g).min(1.0);
+				let b = (chnk[2] * wb_b).min(1.0);
 
 				if idx == 4 {
 					println!(
